@@ -1,0 +1,38 @@
+gsap is agnostic, so you will find/use it any kind of javascript application.
+
+For react, they have supported React developers with an custom hook.  @gsap/react:
+
+useGsap: is a higher layer of the useEffect for react, it handles cleanup for us automatically. 
+useEffects rounds twice in development mode and it messes up your animation.
+
+gsap.context() is used for cleaning up. the old way.    
+--
+let ctx = gsap.context({
+    animations here
+})
+
+ctx.revert() // cleans up
+--
+const box = useRef();
+
+useGSAP(() => {
+    gsap.to(box.current, {x:360});  <-- automatically cleanup.
+}, {scope: your-element or parent, dependencies: [useState getters]}) 
+
+what about 'onclick' handlers?
+
+DO NOT: 
+const onClickHandler = () => {
+    gsap.to(box.current, {x:360});
+}
+<button onClick={onClickHandler}>Start animation</button>
+//Here we don't have any cleanup, so do fix this we do:
+DO: 
+
+const { contextSafe } = useGSAP();
+
+const handleClick = contextSafe(() => {
+     gsap.to(box.current, {x:360});  
+})
+
+<button onClick={onClickHandler}>Start animation</button>
