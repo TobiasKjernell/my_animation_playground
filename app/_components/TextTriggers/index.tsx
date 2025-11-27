@@ -19,9 +19,9 @@ const TextTriggers = () => {
 
                 </div>
             </div>
-            <div className="color">scroll</div>   
+            <div className="bg-[#161f32] border-b-2 "></div>   
         </div>
-    )
+    )       
 
 }
 export default TextTriggers;     
